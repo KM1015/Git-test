@@ -9,8 +9,10 @@ void main() {
 
 // StatelessWidgetとは
 // 状態を持たないWidgetを表します。
-// 状態を持たないとは、Widgetが作成された後にそのデータが変更されることがないことを意味します。
+// 状態を持たないとは、Widgetが作成された後にそのデータが変更されることを意味します。
 // StatelessWidgetは、自身が作成されたときに渡される情報（Widgetのプロパティ）に基づいて描画されます。
+// コンストラクタで渡された値と BuildContext だけをもとに build() メソッドで画面を描画し、
+// 一度作られた後に自分自身のプロパティを書き換えて再描画する仕組みを持ちません。
 // ざっくり言うと、入力値で変化するよ～ってやつ
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -29,8 +31,8 @@ class MyApp extends StatelessWidget {
 
 // StatefulWidgetとは
 // StatefulWidgetは、状態（State）を持つWidgetです。
-// これは、アプリケーション内で変化するデータを扱う場合に使用されます。
-// 入力された後の値に関しての処理？
+// これは、アプリケーション内で変化しないデータを扱う場合に使用されます。
+// 入力された後の値に関しての処理
 class MeterScreen extends StatefulWidget {
   const MeterScreen({super.key});
 
